@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transport Canada · Service Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal:      #0D7377;
+    --teal-lt:   #14919B;
+    --teal-bg:   #E8F6F7;
+    --teal-mid:  #B2E0E2;
+    --dark:      #0F1923;
+    --mid:       #3D4F5C;
+    --gray:      #6B7C8A;
+    --light:     #F0F4F6;
+    --border:    #D4DDE3;
+    --white:     #FFFFFF;
+    --warn:      #C0392B;
+    --warn-bg:   #FDF0EE;
+    --amber:     #D4820A;
+    --amber-bg:  #FEF5EB;
+    --green:     #1A7A4A;
+    --green-bg:  #EDFAF3;
+    --purple:    #5B3E9E;
+    --purple-bg: #F3EFFC;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F7F9FA;
+    color: var(--dark);
+    line-height: 1.5;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: var(--dark);
+    padding: 56px 80px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    background: var(--teal);
+    opacity: 0.1;
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--teal-lt);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .page-header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px;
+    color: white;
+    line-height: 1.2;
+    max-width: 700px;
+    margin-bottom: 14px;
+  }
+  .page-header p {
+    font-size: 14px;
+    color: #8FA4B0;
+    max-width: 640px;
+    line-height: 1.75;
+  }
+  .header-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .header-meta-item { }
+  .header-meta-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #8FA4B0;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+  }
+  .header-meta-value { font-size: 13px; color: white; }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+
+  /* ── LEGEND ── */
+  .legend-bar {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 20px 48px;
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .legend-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-right: 8px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--mid);
+  }
+  .legend-swatch {
+    width: 28px; height: 6px;
+    border-radius: 3px;
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  /* ── INTRO ── */
+  .intro-section {
+    padding: 56px 0 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+  }
+  .intro-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .intro-card-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+  }
+  .intro-card-title { font-size: 15px; font-weight: 600; color: var(--dark); margin-bottom: 8px; }
+  .intro-card-body { font-size: 13px; color: var(--gray); line-height: 1.7; }
+
+  /* ── BLUEPRINT SHARED STYLES ── */
+  .blueprint-section {
+    padding: 56px 0 48px;
+    border-top: 1px solid var(--border);
+  }
+  .section-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--teal);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+    color: var(--dark);
+    margin-bottom: 10px;
+  }
+  .section-desc {
+    font-size: 14px;
+    color: var(--gray);
+    max-width: 720px;
+    line-height: 1.75;
+    margin-bottom: 36px;
+  }
+
+  /* ── BLUEPRINT TABLE ── */
+  .bp-wrap {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    overflow-x: auto;
+  }
+  .bp-table {
+    min-width: 1100px;
+    border-collapse: collapse;
+    width: 100%;
+    background: white;
+  }
+
+  /* stage header */
+  .bp-stage-row td {
+    background: var(--dark);
+    color: white;
+    padding: 0;
+    border-right: 2px solid #1E2D3D;
+  }
+  .bp-stage-row td:first-child { border-right: 2px solid #1E2D3D; }
+  .stage-cell {
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .stage-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--teal-lt);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .stage-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+    line-height: 1.3;
+  }
+  .row-header-cell {
+    background: #1A2A38;
+    padding: 14px 16px;
+    min-width: 140px;
+  }
+
+  /* swim lane rows */
+  .bp-lane-header td {
+    padding: 0;
+  }
+  .lane-label-cell {
+    background: var(--dark);
+    padding: 0;
+    vertical-align: middle;
+    border-right: 2px solid #1E2D3D;
+  }
+  .lane-label-inner {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lane-icon {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .lane-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+    line-height: 1.3;
+  }
+  .lane-sub {
+    font-size: 10px;
+    color: #8FA4B0;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* content cells */
+  .bp-table td.content-cell {
+    padding: 14px 14px;
+    vertical-align: top;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--mid);
+    min-width: 160px;
+  }
+  .bp-table td.content-cell:last-child { border-right: none; }
+  .bp-table td.label-cell {
+    background: var(--light);
+    padding: 14px;
+    vertical-align: top;
+    border-right: 2px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    min-width: 140px;
+  }
+
+  /* divider lines */
+  .line-of-visibility td {
+    background: var(--teal-bg);
+    padding: 6px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--teal);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-top: 2px dashed var(--teal-mid);
+    border-bottom: 2px dashed var(--teal-mid);
+  }
+  .line-of-interaction td {
+    background: #EEF4FD;
+    padding: 6px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #1E5FA8;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-top: 2px dashed #BAD7FB;
+    border-bottom: 2px dashed #BAD7FB;
+  }
+  .line-of-internal td {
+    background: var(--purple-bg);
+    padding: 6px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--purple);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-top: 2px dashed #C9B8F0;
+    border-bottom: 2px dashed #C9B8F0;
+  }
+
+  /* cell types */
+  .cell-pain { background: var(--warn-bg) !important; }
+  .cell-good { background: var(--green-bg) !important; }
+  .cell-amber { background: var(--amber-bg) !important; }
+  .cell-neutral { background: white; }
+
+  .pain-tag {
+    display: inline-block;
+    background: var(--warn-bg);
+    color: var(--warn);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 20px;
+    margin-bottom: 5px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .good-tag {
+    display: inline-block;
+    background: var(--green-bg);
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 20px;
+    margin-bottom: 5px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .note-tag {
+    display: inline-block;
+    background: var(--amber-bg);
+    color: var(--amber);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 20px;
+    margin-bottom: 5px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .cell-strong { font-weight: 600; color: var(--dark); display: block; margin-bottom: 3px; }
+  .cell-source {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--teal);
+    margin-top: 6px;
+  }
+
+  /* emotion row */
+  .emotion-cell {
+    padding: 10px 14px !important;
+    vertical-align: middle !important;
+  }
+  .emotion-pip {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .emotion-face { font-size: 20px; }
+  .emotion-label { font-size: 10px; color: var(--gray); text-align: center; line-height: 1.3; }
+
+  /* ── KEY INSIGHTS ── */
+  .insights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .insight-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .insight-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .insight-card.gap::before { background: var(--warn); }
+  .insight-card.opp::before { background: var(--teal); }
+  .insight-card.dep::before { background: var(--purple); }
+  .insight-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .insight-title { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+  .insight-body { font-size: 13px; color: var(--gray); line-height: 1.7; }
+  .insight-source { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--teal); margin-top: 10px; }
+
+  .page-footer {
+    background: var(--dark);
+    color: #8FA4B0;
+    text-align: center;
+    padding: 40px;
+    font-size: 13px;
+    margin-top: 80px;
+  }
+  .page-footer strong { color: white; }
+
+  .tip-bar {
+    background: var(--teal-bg);
+    border: 1px solid var(--teal-mid);
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 13px;
+    color: var(--teal);
+    margin: 40px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="page-header">
+  <div class="eyebrow">Artifact 08 · Service Blueprint · Transport Canada oneTC</div>
+  <h1>Service Blueprint:<br>Account Registration &amp; Service Enrollment</h1>
+  <p>Maps both the current broken state and proposed redesign — showing what users do, what staff do, and what backend systems support each step. Built from 8 co-design sessions and the Integrated Roadmap Working Group (Nov 2023).</p>
+  <div class="header-meta">
+    <div class="header-meta-item">
+      <div class="header-meta-label">Service</div>
+      <div class="header-meta-value">oneTC · Account Management</div>
+    </div>
+    <div class="header-meta-item">
+      <div class="header-meta-label">User</div>
+      <div class="header-meta-value">Maya — Aspiring Pilot (Civil Aviation)</div>
+    </div>
+    <div class="header-meta-item">
+      <div class="header-meta-label">Scenario</div>
+      <div class="header-meta-value">First-time registration → service enrollment</div>
+    </div>
+    <div class="header-meta-item">
+      <div class="header-meta-label">Sessions</div>
+      <div class="header-meta-value">1–8, Nov–Dec 2023</div>
+    </div>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend-bar">
+  <span class="legend-title">Legend</span>
+  <div class="legend-item"><div class="legend-swatch" style="background:var(--warn)"></div> Pain point / Failure</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:var(--green)"></div> Working / Proposed improvement</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:var(--amber)"></div> Partial / In progress</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--teal)"></div> Line of Visibility</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#1E5FA8"></div> Line of Interaction</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div> Line of Internal Action</div>
+</div>
+
+<div class="container">
+  <div class="tip-bar">💡 Two blueprints below: Current State (what exists now) followed by Proposed State (redesign direction from sessions). Screenshot each separately for Framer.</div>
+
+  <!-- INTRO CARDS -->
+  <div class="intro-section">
+    <div class="intro-card">
+      <div class="intro-card-label">What is a Service Blueprint?</div>
+      <div class="intro-card-title">More than a user journey</div>
+      <div class="intro-card-body">A service blueprint maps the full ecosystem behind a service — what users see and do (frontstage), what staff do in response (backstage), and what systems enable it all. It reveals where failures happen and why, not just that they happen.</div>
+    </div>
+    <div class="intro-card">
+      <div class="intro-card-label">Why this scenario</div>
+      <div class="intro-card-title">Account registration is the root problem</div>
+      <div class="intro-card-body">Every downstream issue — duplicate accounts, credential loss, inaccessible services — traces back to the broken registration and enrollment flow. Fixing this scenario fixes the foundation. This emerged consistently across all 8 co-design sessions.</div>
+    </div>
+    <div class="intro-card">
+      <div class="intro-card-label">How it was built</div>
+      <div class="intro-card-title">Grounded in session notes</div>
+      <div class="intro-card-body">Each cell traces to a specific session observation. Helen's current-state myTC walkthrough (Session 3), Tyler's CivAv workflow (Session 4), Ron's backend storage concerns (Sessions 3 & 5), and Sarah's payment process notes (Session 7) all directly inform this blueprint.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════
+       CURRENT STATE
+  ══════════════════ -->
+  <div class="blueprint-section">
+    <div class="section-eyebrow">Blueprint 01 · Current State</div>
+    <div class="section-title">What exists today — and where it breaks</div>
+    <div class="section-desc">The fragmented experience of registering for a TC service. Based on Helen's walkthrough of the current myTC registration flow (Session 3, Nov 8) and working group discussions (Nov 14).</div>
+
+    <div class="bp-wrap">
+      <table class="bp-table">
+
+        <!-- Stage headers -->
+        <tr class="bp-stage-row">
+          <td><div class="row-header-cell">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#8FA4B0;text-transform:uppercase;letter-spacing:1px">Swim Lane</div>
+          </div></td>
+          <td><div class="stage-cell"><div class="stage-num">Stage 01</div><div class="stage-name">Discovers Need</div></div></td>
+          <td><div class="stage-cell"><div class="stage-num">Stage 02</div><div class="stage-name">Creates GCKey</div></div></td>
+          <td><div class="stage-cell"><div class="stage-num">Stage 03</div><div class="stage-name">Creates myTC Account</div></div></td>
+          <td><div class="stage-cell"><div class="stage-num">Stage 04</div><div class="stage-name">Finds Service Form</div></div></td>
+          <td><div class="stage-cell"><div class="stage-num">Stage 05</div><div class="stage-name">Fills Form</div></div></td>
+          <td><div class="stage-cell"><div class="stage-num">Stage 06</div><div class="stage-name">Submits &amp; Waits</div></div></td>
+          <td><div class="stage-cell"><div class="stage-num">Stage 07</div><div class="stage-name">Follows Up</div></div></td>
+        </tr>
+
+        <!-- PHYSICAL EVIDENCE -->
+        <tr>
+          <td class="label-cell">
+            <div class="lane-label-inner">
+              <div class="lane-icon" style="background:#1E3A4A">📱</div>
+              <div><div class="lane-name">Physical Evidence</div><div class="lane-sub">What user sees/touches</div></div>
+            </div>
+          </td>
+          <td class="content-cell">TC website landing page — no clear entry point for account creation</td>
+          <td class="content-cell">GCKey registration page — email, password, MFA setup on separate device</td>
+          <td class="content-cell cell-pain"><span class="pain-tag">PAIN</span><br>Separate myTC registration page — different fields, different system</td>
+          <td class="content-cell cell-pain"><span class="pain-tag">PAIN</span><br>Service contact form — 9 unrelated services listed with no grouping</td>
+          <td class="content-cell cell-pain"><span class="pain-tag">PAIN</span><br>Open text fields only — no structured input, no character count</td>
+          <td class="content-cell cell-pain"><span class="pain-tag">PAIN</span><br>Confirmation page with no ticket number, no timeline, no next steps</td>
+          <td class="content-cell">Phone or email — no in-platform status tracking available</td>
+        </tr>
+
+        <!-- LINE OF INTERACTION -->
+        <tr class="line-of-interaction">
+          <td colspan="8">— — — LINE OF INTERACTION · User ↔ Frontstage Staff — — —</td>
+        </tr>
+
+        <!-- USER ACTIONS -->
+        <tr>
+          <td class="label-cell">
+            <div class="lane-label-inner">
+              <div class="lane-icon" style="background:#0D4F52">👤</div>
+              <div><div class="lane-name">User Actions</div><div class="lane-sub">What Maya does</div></div>
+            </div>
+          </td>
+          <td class="content-cell">Searches TC website for pilot licence renewal. Unclear which platform to use.</td>
+          <td class="content-cell">Registers for GCKey. Sets up MFA on phone. Receives confirmation email.</td>
+          <td class="content-cell cell-pain"><span class="pain-tag">PAIN</span><br>Discovers GCKey ≠ myTC. Registers again with different credentials. Now has 2 accounts.<span class="cell-source">Session 1 · Session 3 (Helen)</span></td>
+          <td class="content-cell cell-pain"><span class="pain-tag">PAIN</span><br>Reads all 9 service options. Cannot find "pilot licence" as a clear option. Selects best guess.<span class="cell-source">Session 1 · Tyler</span></td>
+          <td class="content-cell cell-pain"><span class="pain-tag">PAIN</span><br>Writes free-text description of request. Unsure what information is needed. No guidance provided.</td>
+          <td class="content-cell cell-pain"><span class="pain-tag">PAIN</span><br>Submits form. No reference number. No email confirmation. No idea what happens next.</td>
+          <td class="content-cell cell-pain"><span class="pain-tag">PAIN</span><br>Calls TC service line after 3 days to ask status. Wait time. Escalated manually.</td>
+        </tr>
+
+        <!-- EMOTION ROW -->
+        <tr>
+          <td class="label-cell">
+            <div class="lane-label-inner">
+              <div class="lane-icon" style="background:#2D1A4A">💭</div>
+              <div><div class="lane-name">User Emotion</div><div class="lane-sub">Sentiment at each stage</div></div>
+            </div>
+          </td>
+          <td class="content-cell emotion-cell">
+            <div class="emotion-pip"><div class="emotion-face">😐</div><div class="emotion-label">Neutral,<br>hopeful</div></div>
+          </td>
+          <td class="content-cell emotion-cell">
+            <div class="emotion-pip"><div class="emotion-face">🙂</div><div class="emotion-label">Fine,<br>routine</div></div>
+          </td>
+          <td class="content-cell emotion-cell cell-pain">
+            <div class="emotion-pip"><div class="emotion-face">😕</div><div class="emotion-label">Confused,<br>frustrated</div></div>
+          </td>
+          <td class="content-cell emotion-cell cell-pain">
+            <div class="emotion-pip"><div class="emotion-face">😣</div><div class="emotion-label">Overwhelmed,<br>lost</div></div>
+          </td>
+          <td class="content-cell emotion-cell cell-pain">
+            <div class="emotion-pip"><div class="emotion-face">😟</div><div class="emotion-label">Uncertain,<br>guessing</div></div>
+          </td>
+          <td class="content-cell emotion-cell cell-pain">
+            <div class="emotion-pip"><div class="emotion-face">😤</div><div class="emotion-label">Anxious,<br>no closure</div></div>
+          </td>
+          <td class="content-cell emotion-cell cell-pain">
+            <div class="emotion-pip"><div class="emotion-face">😠</div><div class="emotion-label">Angry,<br>distrustful</div></div>
+          </td>
+        </tr>
+
+        <!-- LINE OF VISIBILITY -->
+        <tr class="line-of-visibility">
+          <td colspan="8">— — — LINE OF VISIBILITY · Frontstage ↕ Backstage — — —</td>
+        </tr>
+
+        <!-- FRONTSTAGE STAFF -->
+        <tr>
+          <td class="label-cell">
+            <div class="lane-label-inner">
+              <div class="lane-icon" style="background:#1A3A2A">👩‍💼</div>
+              <div><div class="lane-name">Frontstage Staff</div><div class="lane-sub">Visible to user</div></div>
+            </div>
+          </td>
+          <td class="content-cell">—</td>
+          <td class="content-cell">GCKey system handles registration automatically. No staff involved.</td>
+          <td class="content-cell cell-pain"><span class="pain-tag">PAIN</span><br>No staff guidance available for users confused about GCKey vs myTC distinction.</td>
+          <td class="content-cell">—</td>
+          <td class="content-cell">—</td>
+          <td class="content-cell cell-pain"><span class="pain-tag">PAIN</span><br>No automated acknowledgement sent. Form goes into queue with no visibility.</td>
+          <td class="content-cell cell-pain"><span class="pain-tag">PAIN</span><br>Service officer answers call. Manually searches for submission. No reference number to look up.<span class="cell-source">Session 7 · Sarah</span></td>
+        </tr>
+
+        <!-- LINE OF INTERNAL ACTION -->
+        <tr class="line-of-internal">
+          <td colspan="8">— — — LINE OF INTERNAL ACTION · Backstage Staff Actions — — —</td>
+        </tr>
+
+        <!-- BACKSTAGE STAFF -->
+        <tr>
+          <td class="label-cell">
+            <div class="lane-label-inner">
+              <div class="lane-icon" style="background:#2A1A3A">🔧</div>
+              <div><div class="lane-name">Backstage Staff</div><div class="lane-sub">Not visible to user</div></div>
+            </div>
+          </td>
+          <td class="content-cell">—</td>
+          <td class="content-cell">—</td>
+          <td class="content-cell cell-amber"><span class="note-tag">NOTE</span><br>myTC team maintains a separate registration system from GCKey. No data sharing between systems.</td>
+          <td class="content-cell">—</td>
+          <td class="content-cell cell-amber"><span class="note-tag">NOTE</span><br>Submissions routed to general inbox. No taxonomy means staff must manually read and categorize every submission.</td>
+          <td class="content-cell cell-pain"><span class="pain-tag">PAIN</span><br>Service team processes requests manually. No dashboard visibility. Queue managed via email.<span class="cell-source">Working Group · Nov 14</span></td>
+          <td class="content-cell cell-pain"><span class="pain-tag">PAIN</span><br>Officer sends email response. Status update not reflected in any system the user can see.</td>
+        </tr>
+
+        <!-- SUPPORT SYSTEMS -->
+        <tr>
+          <td class="label-cell">
+            <div class="lane-label-inner">
+              <div class="lane-icon" style="background:#1A2A3A">⚙️</div>
+              <div><div class="lane-name">Support Systems</div><div class="lane-sub">Tech &amp; backend</div></div>
+            </div>
+          </td>
+          <td class="content-cell">TC public website (static)</td>
+          <td class="content-cell">GCKey auth system — Level 3 MFA</td>
+          <td class="content-cell cell-pain"><span class="pain-tag">PAIN</span><br>myTC database — separate from GCKey. SIN used as user ID in myTC. Not linked to GCKey identity.<span class="cell-source">Session 3 · Helen</span></td>
+          <td class="content-cell cell-pain"><span class="pain-tag">PAIN</span><br>Static service contact form. No personalization engine. No service taxonomy in backend.</td>
+          <td class="content-cell cell-pain"><span class="pain-tag">PAIN</span><br>Pilot licence number entered as transient data — not stored in any database. Lost on submission.<span class="cell-source">Session 3 · Ron</span></td>
+          <td class="content-cell">Email server — no ticketing system</td>
+          <td class="content-cell">Email only — no case management system</td>
+        </tr>
+
+      </table>
+    </div>
+  </div>
+
+  <!-- ══════════════════
+       PROPOSED STATE
+  ══════════════════ -->
+  <div class="blueprint-section">
+    <div class="section-eyebrow">Blueprint 02 · Proposed State</div>
+    <div class="section-title">The redesigned experience — unified, personalized, self-serve</div>
+    <div class="section-desc">Proposed service design based on the consensus direction from Sessions 4–6: single TC identifier, GCKey as primary auth, mode-based routing, structured enrollment, and in-platform status tracking. Grounded in Tyler's CivAv workflow, Gabriella's decision-point model, and Helen's single-ID proposal.</div>
+
+    <div class="bp-wrap">
+      <table class="bp-table">
+
+        <!-- Stage headers -->
+        <tr class="bp-stage-row">
+          <td><div class="row-header-cell">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#8FA4B0;text-transform:uppercase;letter-spacing:1px">Swim Lane</div>
+          </div></td>
+          <td><div class="stage-cell"><div class="stage-num">Stage 01</div><div class="stage-name">Entry Point</div></div></td>
+          <td><div class="stage-cell"><div class="stage-num">Stage 02</div><div class="stage-name">GCKey Auth</div></div></td>
+          <td><div class="stage-cell"><div class="stage-num">Stage 03</div><div class="stage-name">TC ID Created</div></div></td>
+          <td><div class="stage-cell"><div class="stage-num">Stage 04</div><div class="stage-name">Mode Selection</div></div></td>
+          <td><div class="stage-cell"><div class="stage-num">Stage 05</div><div class="stage-name">Personalized Dashboard</div></div></td>
+          <td><div class="stage-cell"><div class="stage-num">Stage 06</div><div class="stage-name">Structured Enrollment</div></div></td>
+          <td><div class="stage-cell"><div class="stage-num">Stage 07</div><div class="stage-name">Self-Serve Status</div></div></td>
+        </tr>
+
+        <!-- PHYSICAL EVIDENCE -->
+        <tr>
+          <td class="label-cell">
+            <div class="lane-label-inner">
+              <div class="lane-icon" style="background:#1E3A4A">📱</div>
+              <div><div class="lane-name">Physical Evidence</div><div class="lane-sub">What user sees/touches</div></div>
+            </div>
+          </td>
+          <td class="content-cell cell-good"><span class="good-tag">IMPROVED</span><br>Single clear entry point: oneTC portal with prominent "Sign in with GCKey" CTA</td>
+          <td class="content-cell cell-good"><span class="good-tag">IMPROVED</span><br>GCKey login screen — same credentials as all other federal services. MFA via preferred method.</td>
+          <td class="content-cell cell-good"><span class="good-tag">IMPROVED</span><br>Automatic TC ID generated — shown to user as their unique identifier across all TC services</td>
+          <td class="content-cell cell-good"><span class="good-tag">IMPROVED</span><br>Mode selection screen: Civil Aviation / Marine / Rail / Other. Clean decision point — Gabriella's "yellow diamond."</td>
+          <td class="content-cell cell-good"><span class="good-tag">IMPROVED</span><br>Personalized dashboard — only CivAv services shown. Pilot licence, medical cert, CARS registration visible.</td>
+          <td class="content-cell cell-good"><span class="good-tag">IMPROVED</span><br>Structured enrollment form — service-specific fields only. Pilot licence field validated and stored.</td>
+          <td class="content-cell cell-good"><span class="good-tag">IMPROVED</span><br>In-dashboard status tracker. Ticket reference visible. Email/SMS notification on status change.</td>
+        </tr>
+
+        <!-- LINE OF INTERACTION -->
+        <tr class="line-of-interaction">
+          <td colspan="8">— — — LINE OF INTERACTION · User ↔ Frontstage Staff — — —</td>
+        </tr>
+
+        <!-- USER ACTIONS -->
+        <tr>
+          <td class="label-cell">
+            <div class="lane-label-inner">
+              <div class="lane-icon" style="background:#0D4F52">👤</div>
+              <div><div class="lane-name">User Actions</div><div class="lane-sub">What Maya does</div></div>
+            </div>
+          </td>
+          <td class="content-cell cell-good">Arrives at oneTC. Clicks "Sign in with GCKey." No separate account creation needed.</td>
+          <td class="content-cell cell-good">Authenticates with existing GCKey credentials. Chooses MFA method (phone or email).<span class="cell-source">Session 1 · Helene</span></td>
+          <td class="content-cell cell-good">TC auto-generates unique ID. Maya sees her TC identifier. One account for all future interactions.<span class="cell-source">Sessions 6 & 8 · Helen, Gabriella</span></td>
+          <td class="content-cell cell-good">Selects "Civil Aviation" as her mode. Can switch modes later without creating a new account.<span class="cell-source">Session 4 · Tyler, Gabriella</span></td>
+          <td class="content-cell cell-good">Sees only CivAv-relevant services. No dental care, no veterans affairs. Clicks "Pilot Licence."<span class="cell-source">Session 1 · Anshika, Krista</span></td>
+          <td class="content-cell cell-good">Fills structured form. Pilot licence number field present and validated. Reviews before submitting.<span class="cell-source">Session 7 · "ability to review before submit"</span></td>
+          <td class="content-cell cell-good">Receives ticket reference immediately. Checks dashboard for status. Gets SMS when status changes.<span class="cell-source">Session 1 · Krista</span></td>
+        </tr>
+
+        <!-- EMOTION ROW -->
+        <tr>
+          <td class="label-cell">
+            <div class="lane-label-inner">
+              <div class="lane-icon" style="background:#2D1A4A">💭</div>
+              <div><div class="lane-name">User Emotion</div><div class="lane-sub">Sentiment at each stage</div></div>
+            </div>
+          </td>
+          <td class="content-cell emotion-cell cell-good">
+            <div class="emotion-pip"><div class="emotion-face">🙂</div><div class="emotion-label">Clear,<br>confident</div></div>
+          </td>
+          <td class="content-cell emotion-cell cell-good">
+            <div class="emotion-pip"><div class="emotion-face">😊</div><div class="emotion-label">Familiar,<br>trusted</div></div>
+          </td>
+          <td class="content-cell emotion-cell cell-good">
+            <div class="emotion-pip"><div class="emotion-face">😊</div><div class="emotion-label">Smooth,<br>seamless</div></div>
+          </td>
+          <td class="content-cell emotion-cell cell-good">
+            <div class="emotion-pip"><div class="emotion-face">😌</div><div class="emotion-label">In control,<br>oriented</div></div>
+          </td>
+          <td class="content-cell emotion-cell cell-good">
+            <div class="emotion-pip"><div class="emotion-face">😄</div><div class="emotion-label">Relieved,<br>relevant</div></div>
+          </td>
+          <td class="content-cell emotion-cell cell-good">
+            <div class="emotion-pip"><div class="emotion-face">😊</div><div class="emotion-label">Guided,<br>clear</div></div>
+          </td>
+          <td class="content-cell emotion-cell cell-good">
+            <div class="emotion-pip"><div class="emotion-face">😌</div><div class="emotion-label">Informed,<br>trusting</div></div>
+          </td>
+        </tr>
+
+        <!-- LINE OF VISIBILITY -->
+        <tr class="line-of-visibility">
+          <td colspan="8">— — — LINE OF VISIBILITY · Frontstage ↕ Backstage — — —</td>
+        </tr>
+
+        <!-- FRONTSTAGE STAFF -->
+        <tr>
+          <td class="label-cell">
+            <div class="lane-label-inner">
+              <div class="lane-icon" style="background:#1A3A2A">👩‍💼</div>
+              <div><div class="lane-name">Frontstage Staff</div><div class="lane-sub">Visible to user</div></div>
+            </div>
+          </td>
+          <td class="content-cell cell-good">—</td>
+          <td class="content-cell cell-good">GCKey handles auth. No staff needed for standard login.</td>
+          <td class="content-cell cell-good">System auto-generates ID. Zero staff involvement for base registration.</td>
+          <td class="content-cell cell-good">—</td>
+          <td class="content-cell cell-good">—</td>
+          <td class="content-cell cell-good"><span class="good-tag">IMPROVED</span><br>Service officer receives structured, categorized submission with all required fields complete. No manual re-routing needed.</td>
+          <td class="content-cell cell-good"><span class="good-tag">IMPROVED</span><br>Status updates triggered automatically by service officer action in case management system. User notified instantly.</td>
+        </tr>
+
+        <!-- LINE OF INTERNAL ACTION -->
+        <tr class="line-of-internal">
+          <td colspan="8">— — — LINE OF INTERNAL ACTION · Backstage Staff Actions — — —</td>
+        </tr>
+
+        <!-- BACKSTAGE STAFF -->
+        <tr>
+          <td class="label-cell">
+            <div class="lane-label-inner">
+              <div class="lane-icon" style="background:#2A1A3A">🔧</div>
+              <div><div class="lane-name">Backstage Staff</div><div class="lane-sub">Not visible to user</div></div>
+            </div>
+          </td>
+          <td class="content-cell">—</td>
+          <td class="content-cell">—</td>
+          <td class="content-cell cell-good"><span class="good-tag">IMPROVED</span><br>TC ID links GCKey identity to all service enrollments. One record per person, accessible across services.<span class="cell-source">Session 3 · Ron: "collected at one place, used across multiple services"</span></td>
+          <td class="content-cell cell-good"><span class="good-tag">IMPROVED</span><br>Mode selection routes user profile to relevant service team. CivAv team sees only CivAv enrollments.</td>
+          <td class="content-cell cell-good"><span class="good-tag">IMPROVED</span><br>Personalization engine filters service catalogue by mode and role. Managed by service owners per mode.</td>
+          <td class="content-cell cell-amber"><span class="note-tag">FUTURE</span><br>Service-specific data validated against authoritative source (e.g. pilot licence validated against Transport Canada registry).<span class="cell-source">Session 3 · Ron: verification needed before storage</span></td>
+          <td class="content-cell cell-good"><span class="good-tag">IMPROVED</span><br>Case management dashboard. Service officers update status → triggers automatic user notification. No manual email needed.</td>
+        </tr>
+
+        <!-- SUPPORT SYSTEMS -->
+        <tr>
+          <td class="label-cell">
+            <div class="lane-label-inner">
+              <div class="lane-icon" style="background:#1A2A3A">⚙️</div>
+              <div><div class="lane-name">Support Systems</div><div class="lane-sub">Tech &amp; backend</div></div>
+            </div>
+          </td>
+          <td class="content-cell cell-good">oneTC portal — single authenticated entry point</td>
+          <td class="content-cell cell-good">GCKey Level 3 MFA — already built, adopted as primary auth<span class="cell-source">Working Group · Chris</span></td>
+          <td class="content-cell cell-good">TC Identity Service — auto-generates unique TC ID, links to GCKey. Stores minimal base fields (name, email, language pref).<span class="cell-source">Session 6 · Helene; Session 8</span></td>
+          <td class="content-cell cell-good">Mode routing engine — reads user profile, presents relevant service catalogue. Based on Alpha Design System components.<span class="cell-source">Session 5 · Alpha design system ref</span></td>
+          <td class="content-cell cell-good">Personalized service catalogue — filtered by mode + role. Roles stored per service, not globally.<span class="cell-source">Session 5 · Ron: "role selection under personal and business"</span></td>
+          <td class="content-cell cell-good">Structured enrollment forms — service-specific fields, validation layer, credential storage (pending verification solution).<span class="cell-source">Sessions 3 & 5 · Ron, Jeff</span></td>
+          <td class="content-cell cell-good">Case management system + notification engine. Ticket reference generated on submission. Status synced to user dashboard.<span class="cell-source">Session 7 · "transaction history / status on dashboard"</span></td>
+        </tr>
+
+      </table>
+    </div>
+
+    <!-- KEY INSIGHTS -->
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--teal);letter-spacing:2px;text-transform:uppercase;margin:48px 0 16px">Key Blueprint Insights</div>
+    <div class="insights-grid">
+      <div class="insight-card gap">
+        <div class="insight-num">01</div>
+        <div class="insight-title">The biggest gap is between submission and response</div>
+        <div class="insight-body">The current state has zero visibility between Stage 06 (submit) and Stage 07 (follow up). The user enters a black box with no ticket, no confirmation, and no timeline. This single gap drives most support call volume and user frustration — and is entirely solvable with a case management system.</div>
+        <div class="insight-source">Evidence: Sessions 1, 7 · Working Group Nov 14</div>
+      </div>
+      <div class="insight-card opp">
+        <div class="insight-num">02</div>
+        <div class="insight-title">GCKey is the fix hiding in plain sight</div>
+        <div class="insight-body">The proposed state doesn't require building new identity infrastructure — GCKey already exists at Level 3 MFA. The only change needed is adopting it as the single auth layer and auto-generating a TC ID on first login. This eliminates the duplicate account problem at its root without new technology.</div>
+        <div class="insight-source">Evidence: Working Group (Chris) · Sessions 1, 6</div>
+      </div>
+      <div class="insight-card dep">
+        <div class="insight-num">03</div>
+        <div class="insight-title">Credential validation is the unsolved dependency</div>
+        <div class="insight-body">The proposed state still has one open question: how to validate and persistently store service-specific credentials like pilot licence numbers. Ron's concern (Session 3) — that pilot numbers were transient by design — remains unresolved and requires a separate verification architecture decision before full rollout.</div>
+        <div class="insight-source">Evidence: Sessions 3, 5 · Ron</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="page-footer">
+  <strong>Anshika Agarwal</strong> · Service Designer &amp; UX Researcher<br>
+  Transport Canada Case Study · Service Blueprint · Built from co-design sessions Nov–Dec 2023<br>
+  <span style="font-size:11px;margin-top:8px;display:block">Client name withheld per NDA · All participant first names refer to internal TC employees</span>
+</div>
+
+</body>
+</html>
